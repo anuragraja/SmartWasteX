@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   Leaf,
@@ -19,8 +20,8 @@ const showcaseItems = [
     title: 'Upload a photo, get instant waste triage',
     description:
       'Citizens and workers can snap or upload a bin photo. SmartWasteX analyzes fill level, overflow risk, pollution score, and automatically assigns priority.',
-    image: '/images/ai-triage.svg',
-    alt: 'Waste collection bins',
+    image: '/images/waste-triage.jpg',
+    alt: 'Public smart waste and recycling bins',
     points: [
       'Detects Empty, Medium, Full, and Overflow states',
       'Auto-creates and assigns tasks to nearby area workers',
@@ -32,8 +33,8 @@ const showcaseItems = [
     title: 'Schedule recyclable pickups & earn EcoPoints',
     description:
       'Households and societies can compare verified recycler rates for Plastic, Iron, Copper, Paper, and E-waste, schedule pickups, and earn EcoPoints.',
-    image: '/images/recycle-market.svg',
-    alt: 'Sorted recyclable waste materials',
+    image: '/images/recycle-bins.jpg',
+    alt: 'Sorted recycling bins for plastic, paper, and metal',
     points: [
       'Live per-kg pricing managed by verified recyclers',
       'Pickup scheduling with status tracking & notifications',
@@ -101,10 +102,23 @@ const roles = [
 ];
 
 const Landing = () => {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   return (
     <div className="min-h-screen bg-white text-gray-900 flex flex-col font-sans overflow-x-hidden">
       {/* Navbar */}
-      <header className="bg-white/95 backdrop-blur-sm sticky top-0 z-50">
+      <header
+        className={`sticky top-0 z-50 transition-all duration-300 ${
+          scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm' : 'bg-white/95 backdrop-blur-sm'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
             <div className="w-8 h-8 rounded-lg bg-[#10B981] flex items-center justify-center">
@@ -114,13 +128,22 @@ const Landing = () => {
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-600">
-            <a href="#workflow" className="hover:text-gray-900 transition-colors">
+            <a
+              href="#workflow"
+              className="relative py-1 hover:text-gray-900 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#10B981] after:transition-all after:duration-300 hover:after:w-full"
+            >
               How it Works
             </a>
-            <a href="#features" className="hover:text-gray-900 transition-colors">
+            <a
+              href="#features"
+              className="relative py-1 hover:text-gray-900 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#10B981] after:transition-all after:duration-300 hover:after:w-full"
+            >
               Features
             </a>
-            <a href="#roles" className="hover:text-gray-900 transition-colors">
+            <a
+              href="#roles"
+              className="relative py-1 hover:text-gray-900 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#10B981] after:transition-all after:duration-300 hover:after:w-full"
+            >
               Portals
             </a>
           </nav>
@@ -193,7 +216,7 @@ const Landing = () => {
         </section>
 
         {/* Visual Showcase Section */}
-        <section id="workflow" className="py-14 sm:py-16 px-4 sm:px-6 bg-[#F9FAFB] border-b border-gray-200">
+        <section id="workflow" className="scroll-mt-16 py-14 sm:py-16 px-4 sm:px-6 bg-[#F9FAFB] border-b border-gray-200">
           <div className="max-w-6xl mx-auto space-y-10 sm:space-y-12">
             {showcaseItems.map((item, idx) => (
               <div
@@ -221,11 +244,11 @@ const Landing = () => {
                 </div>
 
                 <div className={idx % 2 === 1 ? 'lg:order-1' : ''}>
-                  <div className="overflow-hidden rounded-xl border border-gray-200 bg-[#F9FAFB]">
+                  <div className="overflow-hidden rounded-xl border border-gray-200 bg-gray-100 aspect-[16/10]">
                     <img
                       src={item.image}
                       alt={item.alt}
-                      className="w-full h-auto block"
+                      className="w-full h-full object-cover"
                     />
                   </div>
                 </div>
@@ -235,7 +258,7 @@ const Landing = () => {
         </section>
 
         {/* All Project Functionalities */}
-        <section id="features" className="py-16 sm:py-20 px-4 sm:px-6 bg-white border-b border-gray-200">
+        <section id="features" className="scroll-mt-16 py-16 sm:py-20 px-4 sm:px-6 bg-white border-b border-gray-200">
           <div className="max-w-6xl mx-auto">
             <div className="max-w-2xl mb-12">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981] mb-2">
@@ -267,7 +290,7 @@ const Landing = () => {
         </section>
 
         {/* Portals Section */}
-        <section id="roles" className="py-16 sm:py-20 px-4 sm:px-6 bg-[#F9FAFB]">
+        <section id="roles" className="scroll-mt-16 py-16 sm:py-20 px-4 sm:px-6 bg-[#F9FAFB]">
           <div className="max-w-6xl mx-auto">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
               <div>

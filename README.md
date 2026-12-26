@@ -1,105 +1,103 @@
 # SmartWasteX – AI-Based Smart Waste Management System
 
-A full-stack professional smart city web application for real-time waste monitoring, worker tracking, and garbage collection management using an AI-based simulated image analysis approach.
+A full-stack **Next.js (App Router)** smart city web application for real-time waste monitoring, AI-powered bin/complaint analysis, worker task tracking, KYC verification, and recycling marketplace management—built to deploy directly on **Vercel** with a single codebase.
 
 ## 🌟 Features
-- **Role-Based Authentication**: Admin, Area Head, Worker. Secure JWT auth.
-- **Smart Dashboard**: Real-time stats, animated charts (Recharts), and modern glassmorphism UI.
-- **AI-Simulated Image Analysis**: Upload bin images and simulate AI detection (Empty, Medium, Full, Overflow).
-- **Interactive Heatmap**: Visual map of pollution levels across areas using Leaflet.
-- **Society Cleanliness Leaderboard**: AI-scored rankings of societies.
-- **Worker Tracking**: Monitor worker activity and route efficiency.
-- **Smart Garbage Collection**: Create pickup requests and assign workers.
+- **Role-Based Authentication & Face ID**: Admin, Society Head, Worker, Public Citizen, and Recycler roles with JWT auth and browser-based face recognition (`face-api.js`).
+- **KYC Verification**: Worker and Society Head document/photo verification workflow managed by Admin.
+- **Smart Dashboard**: Role-specific dashboards with real-time stats and analytics charts (`recharts`).
+- **AI-Powered Waste & Complaint Analysis**: Upload waste/bin images for automated fill-level, priority, overflow, and pollution-score analysis (via Anthropic Claude API, with automatic fallback if no API key is set).
+- **Interactive Pollution Heatmap**: Geospatial waste density map using `react-leaflet`.
+- **Society & Citizen Leaderboard**: Cleanliness rankings for areas and EcoPoints leaderboard for citizens.
+- **Worker Tracking & Task Management**: Auto-assignment of complaints, task acceptance/ETA, completion tracking, and worker history.
+- **Recycle Marketplace**: Citizens/Societies can request recyclable pickups; Recyclers can manage pricing, schedules, and EcoPoints rewards.
 
 ## 🛠️ Tech Stack
-**Frontend:**
-- React.js + Vite
-- Tailwind CSS + Framer Motion (for smooth animations and modern UI)
-- Recharts (Analytics)
-- React Leaflet (Maps)
-- Lucide React (Icons)
-- Axios
-
-**Backend:**
-- Node.js + Express.js
-- MongoDB + Mongoose
-- JSON Web Token (JWT) + Bcryptjs
+- **Framework**: Next.js 15 (App Router — Frontend Pages + Serverless API Route Handlers)
+- **UI & Styling**: React 19, Tailwind CSS, Lucide React, React Hot Toast
+- **Maps & Charts**: React Leaflet, Recharts
+- **Biometrics**: `face-api.js` (models served from `public/models`)
+- **Database & Auth**: MongoDB + Mongoose, JSON Web Token (`jsonwebtoken`), `bcryptjs`
+- **Storage & AI**: Cloudinary (optional, falls back to base64 data URIs), Anthropic Claude API (optional, falls back to default analysis)
 
 ## 📂 Folder Structure
 
-```
+```text
 SmartWasteX/
-│
-├── backend/
-│   ├── config/          # DB Configuration
-│   ├── controllers/     # API logic (auth, waste, analytics, etc.)
-│   ├── middleware/      # JWT auth middleware
-│   ├── models/          # MongoDB Schemas (User, WasteUpload, PickupRequest, WorkerTracking)
-│   ├── routes/          # Express Routers
-│   ├── .env             # Environment variables
-│   └── server.js        # Main entry point for backend
-│
-├── frontend/
-│   ├── public/          # Static assets
-│   ├── src/
-│   │   ├── components/  # Reusable UI components (Sidebar, Topbar)
-│   │   ├── layouts/     # Main wrapper layouts
-│   │   ├── pages/       # Route-level pages (Dashboard, Heatmap, Upload, etc.)
-│   │   ├── index.css    # Tailwind base styles
-│   │   └── App.jsx      # React Router config
-│   ├── tailwind.config.js
-│   ├── postcss.config.js
-│   └── package.json
-└── README.md
+├── public/
+│   ├── models/              # face-api.js pre-trained models
+│   └── favicon.svg
+├── src/
+│   ├── app/
+│   │   ├── (dashboard)/     # Protected dashboard routes (dashboard, heatmap, upload, etc.)
+│   │   ├── api/             # Next.js Serverless API Route Handlers
+│   │   │   ├── admin/
+│   │   │   ├── analytics/
+│   │   │   ├── auth/
+│   │   │   ├── complaints/
+│   │   │   ├── kyc/
+│   │   │   ├── notifications/
+│   │   │   ├── recycle/
+│   │   │   ├── tasks/
+│   │   │   ├── waste/
+│   │   │   └── worker/
+│   │   ├── login/
+│   │   ├── register/
+│   │   ├── globals.css
+│   │   ├── layout.jsx
+│   │   └── page.jsx         # Landing page
+│   ├── components/          # Reusable UI components (Sidebar, Topbar, FaceAuth, ProtectedRoute, etc.)
+│   ├── config/              # Axios API client (src/config/api.js)
+│   ├── context/             # AuthContext
+│   ├── layouts/             # Dashboard Layout wrapper
+│   ├── lib/                 # DB connection, JWT auth helpers, upload & AI services
+│   └── models/              # Mongoose Schemas
+├── .env.example
+├── jsconfig.json
+├── next.config.mjs
+├── package.json
+├── postcss.config.js
+└── tailwind.config.js
 ```
 
-## 🚀 Setup Instructions
+## 🚀 Local Setup
 
 ### Prerequisites
-- Node.js installed
-- MongoDB installed locally (or a MongoDB Atlas URI)
+- Node.js 20+ installed
+- MongoDB (local instance or MongoDB Atlas URI)
 
-### 1. Backend Setup
-1. Navigate to the `backend` directory:
-   ```bash
-   cd backend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Set up Environment Variables: The `.env` file is already created. Make sure `MONGO_URI` is correct for your local or remote MongoDB instance.
-   ```env
-   PORT=5000
-   MONGO_URI=mongodb://127.0.0.1:27017/smartwaste
-   JWT_SECRET=supersecretjwtkey12345
-   ```
-4. Start the server:
-   ```bash
-   npm run dev
-   ```
-   *(Or run `node server.js`)*
+### 1. Install Dependencies
+```bash
+npm install
+```
 
-### 2. Frontend Setup
-1. Navigate to the `frontend` directory:
-   ```bash
-   cd frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
+### 2. Configure Environment Variables
+Copy `.env.example` to `.env` and fill in your values:
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/smartwaste
+JWT_SECRET=your_secret_key_here
+```
+Optional variables:
+```env
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+ANTHROPIC_API_KEY=
+```
 
-### 3. Usage Guide
-1. Open the app in your browser at `http://localhost:5173`.
-2. Click **Get Started** or **Register** to create an account. You can select roles: *Admin*, *Area Head*, or *Worker*.
-3. **Login** to access the dashboard.
-4. **Upload Waste**: Simulates uploading an image from a worker's mobile device. Shows mock AI analysis results.
-5. Explore the **Dashboard**, **Heatmaps**, **Worker Tracking**, **Rankings**, and **Pickup Management**.
+### 3. Run Development Server
+```bash
+npm run dev
+```
+Open `http://localhost:3000` in your browser.
 
----
-*Created as part of a fully working modern smart-city solution.*
+### 4. Production Build
+```bash
+npm run build
+npm start
+```
+
+## ☁️ Deploying to Vercel
+1. Import the repository into **Vercel** with **Framework Preset** set to **Next.js** and **Root Directory** left empty.
+2. Add `MONGO_URI` and `JWT_SECRET` (and optional Cloudinary / Anthropic keys) in **Project Settings → Environment Variables**.
+3. Deploy.

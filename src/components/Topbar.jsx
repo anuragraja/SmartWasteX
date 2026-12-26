@@ -60,8 +60,23 @@ const Topbar = () => {
     };
 
     fetchNotifications(false);
-    const interval = setInterval(() => fetchNotifications(true), 15000);
-    return () => clearInterval(interval);
+    const interval = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        fetchNotifications(true);
+      }
+    }, 60000);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        fetchNotifications(true);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
   }, [user, token]);
 
   const handleLogout = () => {

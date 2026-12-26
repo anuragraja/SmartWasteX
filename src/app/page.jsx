@@ -42,7 +42,7 @@ const Landing = () => {
               Get Started
             </Link>
             <Link
-              href="/about"
+              href="#features"
               className="px-8 py-3 bg-transparent border border-gray-700 text-white rounded-md text-base font-medium w-full sm:w-auto hover:bg-gray-800 transition-colors"
             >
               Learn More
@@ -50,7 +50,7 @@ const Landing = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-32 max-w-5xl mx-auto w-full text-left">
+        <div id="features" className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-32 max-w-5xl mx-auto w-full text-left">
           <div>
             <Map className="w-8 h-8 text-[#10B981] mb-4" />
             <h3 className="text-lg font-bold mb-2">Live Heatmaps</h3>

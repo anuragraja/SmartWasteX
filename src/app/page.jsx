@@ -102,9 +102,9 @@ const roles = [
 
 const Landing = () => {
   return (
-    <div className="min-h-screen bg-white text-gray-900 flex flex-col font-sans overflow-x-hidden">
+    <div className="min-h-screen bg-white text-gray-900 flex flex-col font-sans overflow-x-clip">
       {/* Navbar */}
-      <header className="bg-white relative z-50">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
           <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
             <div className="w-8 h-8 rounded-lg bg-[#10B981] flex items-center justify-center">
@@ -152,7 +152,7 @@ const Landing = () => {
         <div className="h-[2px] w-full nav-animated-border" />
       </header>
 
-      <main className="flex-1">
+      <main className="flex-1 pt-16">
         {/* Hero Section */}
         <section className="bg-white pt-14 pb-14 md:pt-20 md:pb-16 px-4 sm:px-6 border-b border-gray-100">
           <div className="max-w-4xl mx-auto text-center">

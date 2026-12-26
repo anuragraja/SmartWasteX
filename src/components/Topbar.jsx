@@ -90,9 +90,9 @@ const Topbar = () => {
   };
 
   return (
-    <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 sticky top-0 z-10">
-      <div className="flex items-center">
-        <h2 className="text-xl font-bold text-gray-900 tracking-tight">{getPageTitle()}</h2>
+    <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-10">
+      <div className="flex items-center min-w-0">
+        <h2 className="text-lg sm:text-xl font-bold text-gray-900 tracking-tight truncate">{getPageTitle()}</h2>
       </div>
 
       <div className="flex items-center space-x-6">

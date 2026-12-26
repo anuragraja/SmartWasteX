@@ -43,3 +43,19 @@ input:focus, textarea:focus, select:focus {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Navbar animated border */
+@keyframes navBorderSlide {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.nav-animated-border {
+  background: linear-gradient(90deg, #e5e7eb 0%, #10b981 25%, #34d399 50%, #10b981 75%, #e5e7eb 100%);
+  background-size: 200% 100%;
+  animation: navBorderSlide 4s linear infinite;
+}

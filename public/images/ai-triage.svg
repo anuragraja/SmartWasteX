@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none">
+  <rect width="640" height="400" rx="16" fill="#F9FAFB"/>
+  <rect x="28" y="28" width="584" height="344" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <!-- Top bar -->
+  <rect x="28" y="28" width="584" height="44" rx="14" fill="#F3F4F6"/>
+  <circle cx="52" cy="50" r="5" fill="#EF4444"/>
+  <circle cx="70" cy="50" r="5" fill="#F59E0B"/>
+  <circle cx="88" cy="50" r="5" fill="#10B981"/>
+  <rect x="220" y="42" width="200" height="16" rx="8" fill="#E5E7EB"/>
+  <!-- Left: Camera / Bin preview -->
+  <rect x="52" y="94" width="248" height="252" rx="12" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5"/>
+  <!-- Smart Bin Illustration -->
+  <rect x="132" y="148" width="88" height="118" rx="10" fill="#10B981"/>
+  <rect x="124" y="136" width="104" height="16" rx="6" fill="#059669"/>
+  <rect x="160" y="126" width="32" height="10" rx="4" fill="#047857"/>
+  <!-- Fill level lines -->
+  <rect x="148" y="176" width="56" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+  <rect x="148" y="194" width="56" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.7"/>
+  <rect x="148" y="212" width="40" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.5"/>
+  <!-- Scan frame corners -->
+  <path d="M104 128 V112 H120" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+  <path d="M248 128 V112 H232" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+  <path d="M104 274 V290 H120" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+  <path d="M248 274 V290 H232" stroke="#059669" stroke-width="3" stroke-linecap="round"/>
+  <rect x="106" y="306" width="140" height="22" rx="11" fill="#10B981"/>
+  <text x="176" y="321" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">AI Scan: 85% Full</text>
+  <!-- Right: AI Analysis Cards -->
+  <rect x="324" y="94" width="264" height="72" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="342" y="118" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7280">PRIORITY LEVEL</text>
+  <rect x="342" y="128" width="94" height="24" rx="6" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="389" y="144" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#DC2626">HIGH ALERT</text>
+  <text x="454" y="144" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">Score: 84/100</text>
+
+  <rect x="324" y="182" width="264" height="72" rx="10" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="342" y="206" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#6B7280">AUTO DISPATCH</text>
+  <circle cx="356" cy="230" r="12" fill="#D1FAE5"/>
+  <text x="356" y="234" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#059669">W</text>
+  <text x="378" y="234" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#111827">Assigned to Area Worker</text>
+
+  <rect x="324" y="270" width="264" height="76" rx="10" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="342" y="296" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600" fill="#047857">HEATMAP UPDATED</text>
+  <text x="342" y="320" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" fill="#065F46">Live pin synced with city map</text>
+</svg>

@@ -1,21 +1,45 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   Leaf,
-  ShieldCheck,
   Map,
-  Activity,
   ArrowRight,
-  Recycle,
   Check,
   Camera,
   Award,
   Truck,
-  Bell,
   ScanFace,
   UserCheck,
+  Activity,
+  Recycle,
+  Menu,
+  X,
 } from 'lucide-react';
+
+const heroHighlights = [
+  {
+    icon: Activity,
+    label: 'AI Bin Analysis',
+    sub: 'Instant fill & overflow detection',
+  },
+  {
+    icon: Map,
+    label: 'Live Heatmaps',
+    sub: 'Real-time area waste density',
+  },
+  {
+    icon: Truck,
+    label: 'Auto Dispatch',
+    sub: 'Smart worker task assignment',
+  },
+  {
+    icon: Recycle,
+    label: 'EcoPoints & Recycle',
+    sub: 'Doorstep recyclable pickups',
+  },
+];
 
 const showcaseItems = [
   {
@@ -23,9 +47,8 @@ const showcaseItems = [
     title: 'Upload a photo, get instant waste triage',
     description:
       'Citizens and workers can snap or upload a bin photo. SmartWasteX analyzes fill level, overflow risk, pollution score, and automatically assigns priority.',
-    image:
-      'https://images.unsplash.com/photo-1605600659873-d808a1d85715?w=800&auto=format&fit=crop&q=80',
-    alt: 'Waste collection bins',
+    image: '/images/ai-triage.svg',
+    alt: 'SmartWasteX AI bin analysis and auto dispatch preview',
     points: [
       'Detects Empty, Medium, Full, and Overflow states',
       'Auto-creates and assigns tasks to nearby area workers',
@@ -37,9 +60,8 @@ const showcaseItems = [
     title: 'Schedule recyclable pickups & earn EcoPoints',
     description:
       'Households and societies can compare verified recycler rates for Plastic, Iron, Copper, Paper, and E-waste, schedule pickups, and earn EcoPoints.',
-    image:
-      'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=800&auto=format&fit=crop&q=80',
-    alt: 'Sorted recyclable waste materials',
+    image: '/images/recycle-market.svg',
+    alt: 'SmartWasteX Recycle Marketplace pricing and pickup schedule preview',
     points: [
       'Live per-kg pricing managed by verified recyclers',
       'Pickup scheduling with status tracking & notifications',
@@ -107,60 +129,105 @@ const roles = [
 ];
 
 const Landing = () => {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <div className="min-h-screen bg-white text-gray-900 flex flex-col font-sans">
-      {/* Navbar */}
-      <header className="border-b border-gray-200 bg-white/95 backdrop-blur-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2">
-            <div className="w-8 h-8 rounded-lg bg-[#10B981] flex items-center justify-center">
+    <div className="min-h-screen bg-white text-gray-900 flex flex-col font-sans overflow-x-hidden">
+      {/* Navbar with animated bottom border */}
+      <header className="bg-white/95 backdrop-blur-sm sticky top-0 z-50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+          <Link href="/" className="flex items-center space-x-2 flex-shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-[#10B981] flex items-center justify-center shadow-sm">
               <Leaf className="w-4 h-4 text-white" />
             </div>
-            <span className="font-bold text-lg tracking-tight text-gray-900">SmartWasteX</span>
+            <span className="font-bold text-base sm:text-lg tracking-tight text-gray-900">SmartWasteX</span>
           </Link>
 
           <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-600">
-            <a href="#workflow" className="hover:text-gray-900 transition-colors">
+            <a
+              href="#workflow"
+              className="relative py-1 hover:text-gray-900 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#10B981] after:transition-all after:duration-300 hover:after:w-full"
+            >
               How it Works
             </a>
-            <a href="#features" className="hover:text-gray-900 transition-colors">
+            <a
+              href="#features"
+              className="relative py-1 hover:text-gray-900 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#10B981] after:transition-all after:duration-300 hover:after:w-full"
+            >
               Features
             </a>
-            <a href="#roles" className="hover:text-gray-900 transition-colors">
+            <a
+              href="#roles"
+              className="relative py-1 hover:text-gray-900 transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#10B981] after:transition-all after:duration-300 hover:after:w-full"
+            >
               Portals
             </a>
           </nav>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <Link
               href="/login"
-              className="px-3.5 py-2 text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors"
+              className="px-2.5 sm:px-3.5 py-2 text-xs sm:text-sm font-medium text-gray-700 hover:text-gray-900 transition-colors whitespace-nowrap"
             >
               Log in
             </Link>
             <Link
               href="/register"
-              className="px-4 py-2 bg-[#10B981] text-white rounded-lg text-sm font-semibold hover:bg-[#059669] transition-colors"
+              className="px-3 sm:px-4 py-2 bg-[#10B981] text-white rounded-lg text-xs sm:text-sm font-semibold hover:bg-[#059669] transition-colors whitespace-nowrap"
             >
               Get Started
             </Link>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="md:hidden p-2 rounded-lg text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-gray-100 bg-white px-4 py-3 space-y-1">
+            <a
+              href="#workflow"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              How it Works
+            </a>
+            <a
+              href="#features"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              Features
+            </a>
+            <a
+              href="#roles"
+              onClick={() => setMobileMenuOpen(false)}
+              className="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50"
+            >
+              Portals
+            </a>
+          </div>
+        )}
+        <div className="h-[2px] w-full nav-animated-border" />
       </header>
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="bg-white pt-20 pb-20 md:pt-24 md:pb-24 px-6 border-b border-gray-100">
-          <div className="max-w-4xl mx-auto text-center">
-            <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981] mb-4">
+        <section className="bg-white pt-10 pb-10 sm:pt-14 sm:pb-12 md:pt-20 md:pb-16 px-4 sm:px-6 border-b border-gray-200">
+          <div className="max-w-5xl mx-auto text-center">
+            <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-widest text-[#10B981] mb-3">
               Smart City Waste Management
             </p>
 
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-6 leading-[1.12]">
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-gray-900 mb-4 sm:mb-5 leading-[1.15]">
               Smart waste management for cleaner cities.
             </h1>
 
-            <p className="text-base sm:text-lg text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
               Monitor bin levels, analyze waste reports, dispatch collection workers, and manage recycling pickups from one simple dashboard.
             </p>
 
@@ -180,39 +247,42 @@ const Landing = () => {
               </Link>
             </div>
 
-            <div className="mt-12 pt-8 border-t border-gray-100 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto text-xs font-medium text-gray-600">
-              <div className="flex items-center justify-center space-x-2">
-                <Check className="w-4 h-4 text-[#10B981] flex-shrink-0" />
-                <span>Photo-based bin analysis</span>
-              </div>
-              <div className="flex items-center justify-center space-x-2">
-                <Check className="w-4 h-4 text-[#10B981] flex-shrink-0" />
-                <span>Face ID &amp; role-based access</span>
-              </div>
-              <div className="flex items-center justify-center space-x-2">
-                <Check className="w-4 h-4 text-[#10B981] flex-shrink-0" />
-                <span>Area cleanliness rankings</span>
-              </div>
+            {/* Compact 4-card overview filling space cleanly */}
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
+              {heroHighlights.map((item) => (
+                <div
+                  key={item.label}
+                  className="p-4 rounded-xl bg-[#F9FAFB] border border-gray-200 flex items-start space-x-3"
+                >
+                  <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center flex-shrink-0">
+                    <item.icon className="w-4 h-4 text-[#10B981]" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-gray-900">{item.label}</p>
+                    <p className="text-xs text-gray-500 mt-0.5">{item.sub}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
         {/* Visual Showcase Section */}
-        <section id="workflow" className="py-20 px-6 bg-[#F9FAFB] border-b border-gray-200">
-          <div className="max-w-6xl mx-auto space-y-16">
+        <section id="workflow" className="py-12 sm:py-14 px-4 sm:px-6 bg-[#F9FAFB] border-b border-gray-200">
+          <div className="max-w-6xl mx-auto space-y-8 sm:space-y-10">
             {showcaseItems.map((item, idx) => (
               <div
                 key={item.title}
-                className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-sm"
+                className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-center bg-white border border-gray-200 rounded-2xl p-5 sm:p-8 shadow-sm"
               >
                 <div className={idx % 2 === 1 ? 'lg:order-2' : ''}>
                   <span className="inline-block text-xs font-semibold uppercase tracking-wider text-[#10B981] bg-emerald-50 border border-emerald-100 px-2.5 py-1 rounded-md mb-4">
                     {item.tag}
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-4">
+                  <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-3">
                     {item.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-6">
+                  <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-5">
                     {item.description}
                   </p>
                   <ul className="space-y-2.5">
@@ -226,11 +296,11 @@ const Landing = () => {
                 </div>
 
                 <div className={idx % 2 === 1 ? 'lg:order-1' : ''}>
-                  <div className="overflow-hidden rounded-xl border border-gray-200 bg-gray-100 aspect-[16/10]">
+                  <div className="overflow-hidden rounded-xl border border-gray-200 bg-[#F9FAFB]">
                     <img
                       src={item.image}
                       alt={item.alt}
-                      className="w-full h-full object-cover"
+                      className="w-full h-auto block"
                     />
                   </div>
                 </div>
@@ -240,13 +310,13 @@ const Landing = () => {
         </section>
 
         {/* All Project Functionalities */}
-        <section id="features" className="py-20 px-6 bg-white border-b border-gray-200">
+        <section id="features" className="py-12 sm:py-16 px-4 sm:px-6 bg-white border-b border-gray-200">
           <div className="max-w-6xl mx-auto">
-            <div className="max-w-2xl mb-12">
+            <div className="max-w-2xl mb-10">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#10B981] mb-2">
                 Complete Platform
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-3">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-2">
                 All functionalities in one place
               </h2>
               <p className="text-sm sm:text-base text-gray-600">
@@ -272,9 +342,9 @@ const Landing = () => {
         </section>
 
         {/* Portals Section */}
-        <section id="roles" className="py-20 px-6 bg-[#F9FAFB]">
+        <section id="roles" className="py-12 sm:py-16 px-4 sm:px-6 bg-[#F9FAFB]">
           <div className="max-w-6xl mx-auto">
-            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
               <div>
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-2">
                   Dedicated portals for every role
@@ -307,14 +377,14 @@ const Landing = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-gray-200 py-10 bg-white">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <footer className="border-t border-gray-200 py-8 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
           <div className="flex items-center space-x-2">
             <Leaf className="w-4 h-4 text-[#10B981]" />
             <span className="font-semibold text-sm text-gray-900">SmartWasteX</span>
             <span className="text-xs text-gray-500">· Built by Anurag Rajak</span>
           </div>
-          <div className="flex items-center space-x-6 text-xs font-medium text-gray-600">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-gray-600">
             <a href="#workflow" className="hover:text-gray-900 transition-colors">
               How it Works
             </a>

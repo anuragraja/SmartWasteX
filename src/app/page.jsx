@@ -215,7 +215,7 @@ const Landing = () => {
           <div className="flex items-center space-x-2">
             <Leaf className="w-4 h-4 text-[#10B981]" />
             <span className="font-semibold text-sm text-gray-900">SmartWasteX</span>
-            <span className="text-xs text-gray-500">· Built by Antigravity</span>
+            <span className="text-xs text-gray-500">· Built by Anurag Rajak</span>
           </div>
           <div className="flex items-center space-x-6 text-xs font-medium text-gray-600">
             <a href="#features" className="hover:text-gray-900 transition-colors">

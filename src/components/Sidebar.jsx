@@ -176,7 +176,7 @@ const Sidebar = ({ mobile }) => {
             </div>
           )}
         </div>
-        {expanded && <div className="mt-4 text-xs text-gray-400">Built by Antigravity</div>}
+        {expanded && <div className="mt-4 text-xs text-gray-400">Built by Anurag Rajak</div>}
       </div>
     </aside>
   );
